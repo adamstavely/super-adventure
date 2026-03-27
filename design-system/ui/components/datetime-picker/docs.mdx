@@ -1,0 +1,91 @@
+import CodeView from '../../../shared/components/CodeView';
+import Blockquote from '../../../shared/components/Blockquote';
+import RequiredLabelExample from '../../../shared/components/RequiredLabelExample';
+import * as DateTimeExamples from './base/example';
+import { getDisplayElementById } from '../../shared/helpers';
+
+<div className="doc lead">
+  A datetime picker is used to select a day and a time.
+</div>
+
+<CodeView exampleOnly demoStyles="height: 28rem;">
+  {getDisplayElementById(DateTimeExamples.default)}
+</CodeView>
+
+## About datetime picker
+
+### Implementation
+
+The datetime is two [form elements](/components/form-element), each containing a label and text [input](/components/input), and a dropdown [menu](/components/menus), containing a grid-based calendar and filters. The date form element acts as a trigger for the dropdown.
+
+<Blockquote type="warning">
+  <p>
+    Placement of inline form elements inside a data table cell is not supported. Instead, use a button to invoke a popover, which does support form elements.
+  </p>
+</Blockquote>
+
+The datetime picker has the following markup requirements:
+
+**All**
+
+- Follow all accessibility requirements mentioned in the [Datepicker](/components/datepickers) and [Timepicker](/components/timepicker) blueprints.
+
+**Desktop**
+- Add `.slds-is-open` to the element with `.slds-dropdown-trigger` to invoke the dropdown that contains the datepicker and the list of time options.
+- On the timepicker, the `.slds-has-focus` modifier class is required on the `.slds-listbox__option` element that has focus.
+- On the timepicker, the `.slds-is-selected` modifier class is required on the `.slds-listbox__option` element that has been selected.
+- On the datepicker, the `.slds-is-selected` modifier class is required on the `td` element that has the selected day.
+- On the datepicker, the `.slds-is-today` modifier class is required on the `td` element that is the current day.
+
+**Mobile**
+- When on mobile, we want to leverage the native datetime picker by changing the `input` type from `text` to `datetime-local`
+- The `input type="datetime-local"` will create an input field allowing a date and time to be easily entered — this includes year, month, day, hours, and minutes.
+- When switching `input type="text"` to `input type="datetime-local"` for mobile, we need to remove the ARIA attributes. The native rendering doesn't require these.
+  - On the element with the class `slds-combobox`, please remove `role="combobox"`, `aria-expanded`, and `aria-haspopup`.
+  - On the `input` that we just added `type="datetime-local"` to, please remove `aria-controls`, `aria-autocomplete`, and `role="textbox"`.
+
+### Accessibility
+
+To display the datetime picker with maximum accessibility, the datetime field should be empty to start. When a user clicks, text input is activated, and the full date or time selector displays.
+
+#### Markup
+
+**Dialog:**
+
+  - A Date Format Visible variation displays a message about the expected date format. When the date field receives focus, a message appears under the field to show the expected date format. When focus is removed from the date field, the message is hidden and available as assistive text.
+  - All datepicker fields marked as required with an * must have an accompanying legend. Example:
+    <RequiredLabelExample/>
+
+## Base
+
+<CodeView demoStyles="height: 28rem;">
+  {getDisplayElementById(DateTimeExamples.default)}
+</CodeView>
+
+## States
+Adding `slds-datetimepicker_has-tooltip` to the element with `slds-form-element_compound` aligns the legend properly when there is an info tooltip.
+
+### Date selection
+
+<CodeView demoStyles="height: 28rem;">
+  {getDisplayElementById(DateTimeExamples.states, 'date-selection')}
+</CodeView>
+
+### Time selection
+
+<CodeView demoStyles="height: 28rem;">
+  {getDisplayElementById(DateTimeExamples.states, 'time-selection')}
+</CodeView>
+
+### Date Example Text Visible
+<CodeView demoStyles="height: 6rem;">
+  {getDisplayElementById(DateTimeExamples.states, 'date-example-text-visible')}
+</CodeView>
+
+### Mobile
+
+Mobile example should be viewed in mobile devices for accurate visual representation. It should be noted that due to native device styling, the width of the input will not expand 100% on iOS devices. Learn more about mobile datetime picker in the [mobile implementation](/components/datetime-picker/#Implementation) section above.
+
+<CodeView demoStyles="height: 5rem;">
+  {getDisplayElementById(DateTimeExamples.states, 'mobile')}
+</CodeView>
