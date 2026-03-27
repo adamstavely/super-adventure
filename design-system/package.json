@@ -137,7 +137,7 @@
     "gulp-theo": "2.0.0",
     "gulp-util": "3.0.8",
     "gulp-zip": "4.0.0",
-    "handlebars": "4.7.7",
+    "handlebars": "4.7.9",
     "husky": "^6.0.0",
     "immutable": "4.3.4",
     "isomorphic-fetch": "3.0.0",
